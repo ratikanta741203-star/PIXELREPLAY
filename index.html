@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en" data-tilt="on">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PixelReplay is a 16×16 pixel art studio with time-lapse replay. Every pixel has a story. Replay every stroke.">
+  <meta name="color-scheme" content="dark">
+  <title>PixelReplay | 16×16 Pixel Art Studio</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- ============ Icon sprite (inline SVG, no external libraries) ============ -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></symbol>
+      <symbol id="i-eraser" viewBox="0 0 24 24"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></symbol>
+      <symbol id="i-bucket" viewBox="0 0 24 24"><path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z"/><path d="m5 2 5 5"/><path d="M2 13h15"/><path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z"/></symbol>
+      <symbol id="i-eyedropper" viewBox="0 0 24 24"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol>
+      <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5v0A5.5 5.5 0 0 0 9.5 20H13"/></symbol>
+      <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+      <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+      <symbol id="i-file-plus" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+      <symbol id="i-templates" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
+      <symbol id="i-line" viewBox="0 0 24 24"><line x1="5" y1="19" x2="19" y2="5"/></symbol>
+      <symbol id="i-rect" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1"/></symbol>
+      <symbol id="i-rect-fill" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1" fill="currentColor"/></symbol>
+      <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
+      <symbol id="i-circle-fill" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="currentColor"/></symbol>
+      <symbol id="i-pattern" viewBox="0 0 24 24"><path d="M4 4h4v4H4zM12 4h4v4h-4zM8 8h4v4H8zM16 8h4v4h-4zM4 12h4v4H4zM12 12h4v4h-4zM8 16h4v4H8zM16 16h4v4h-4z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-checker" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 4h8v8H4zM12 12h8v8h-8z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-dither" viewBox="0 0 24 24"><circle cx="6" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="14" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="1.5" fill="currentColor" stroke="none"/><circle cx="18" cy="10" r="1.5" fill="currentColor" stroke="none"/><circle cx="6" cy="14" r="1.5" fill="currentColor" stroke="none"/><circle cx="14" cy="14" r="1.5" fill="currentColor" stroke="none"/><circle cx="10" cy="18" r="1.5" fill="currentColor" stroke="none"/><circle cx="18" cy="18" r="1.5" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-pan" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-5.7-2.4L3.4 15a2 2 0 0 1 2.8-2.8L8 14"/></symbol>
+      <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></symbol>
+      <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></symbol>
+      <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+      <symbol id="i-symmetry" viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="21" stroke-dasharray="3 3"/><polyline points="8 8 4 12 8 16"/><polyline points="16 8 20 12 16 16"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+      <symbol id="i-repeat" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
+      <symbol id="i-merge" viewBox="0 0 24 24"><path d="m8 18 4 4 4-4"/><path d="M12 2v20"/><path d="m4 6 8 6 8-6"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+      <symbol id="i-skip-back" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/></symbol>
+      <symbol id="i-skip-forward" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="app-loader" id="app-loader" aria-hidden="true">
+    <div class="loader-spinner"></div>
+  </div>
+
+  <a class="skip-link" href="#studio">Skip to the studio</a>
+
+  <div class="app">
+
+    <!-- ============ Top navigation ============ -->
+    <header class="app-header">
+
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="on"></span><span></span><span></span>
+          <span class="on"></span><span class="on"></span><span></span>
+          <span class="on"></span><span class="on"></span><span class="on"></span>
+          <span class="on"></span><span class="on"></span><span></span>
+          <span class="on"></span><span></span><span></span>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-name">PixelReplay</h1>
+          <p class="brand-tagline">Every Pixel Has a Story. Replay Every Stroke.</p>
+        </div>
+      </div>
+
+      <div class="project-bar">
+        <label class="name-field" data-tooltip="Rename project" data-tip="bottom">
+          <span class="visually-hidden">Project name</span>
+          <input class="name-input" id="project-name" type="text" value="Untitled Pixel Art"
+                 maxlength="40" spellcheck="false" autocomplete="off">
+          <svg class="icon icon-sm name-edit" aria-hidden="true"><use href="#i-pencil"/></svg>
+        </label>
+
+        <span class="chip canvas-badge" data-tooltip="Canvas size" data-tip="bottom">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-grid"/></svg>
+          <span data-bind="canvas-size">16 × 16</span>
+        </span>
+
+        <span class="save-state" id="save-state" data-state="saved" role="status">
+          <span class="save-dot" aria-hidden="true"></span>
+          <span id="save-state-text">Saved</span>
+        </span>
+      </div>
+
+      <div class="header-actions">
+        <div class="btn-group" role="group" aria-label="History">
+          <button type="button" class="icon-btn" id="undo-btn" aria-label="Undo" data-tooltip="Nothing to undo" data-tip="bottom" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>
+          </button>
+          <span class="history-readout" id="history-readout" role="status" aria-label="History entry 1 of 1" data-tooltip="History entry / total entries" data-tip="bottom">1 / 1</span>
+          <button type="button" class="icon-btn" id="redo-btn" aria-label="Redo" data-tooltip="Nothing to redo" data-tip="bottom" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#i-redo"/></svg>
+          </button>
+        </div>
+
+        <button type="button" class="btn" id="templates-btn" aria-label="Template gallery" data-tooltip="Load a 16×16 template" data-tip="bottom">
+          <svg class="icon" aria-hidden="true"><use href="#i-templates"/></svg>
+          <span class="btn-label">Templates</span>
+        </button>
+
+        <button type="button" class="btn" id="converter-btn" aria-label="Image to pixel converter" data-tooltip="Import PNG/JPG to 16×16 layer" data-tip="bottom">
+          <svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>
+          <span class="btn-label">Image</span>
+        </button>
+
+        <button type="button" class="btn" id="new-project-btn" aria-label="New project" data-tooltip="Create new project" data-tip="bottom">
+          <svg class="icon" aria-hidden="true"><use href="#i-file-plus"/></svg>
+          <span class="btn-label">New</span>
+        </button>
+
+        <button type="button" class="btn" id="projects-btn" aria-label="Saved projects" data-tooltip="Load or import project" data-tip="bottom">
+          <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
+          <span class="btn-label">Projects</span>
+        </button>
+
+        <button type="button" class="btn" id="save-btn" aria-label="Save project" data-tooltip="Save project (Ctrl+S)" data-tip="bottom">
+          <svg class="icon" aria-hidden="true"><use href="#i-save"/></svg>
+          <span class="btn-label">Save</span>
+        </button>
+
+        <button type="button" class="btn btn-primary" id="export-btn" aria-label="Export artwork or JSON" data-tooltip="Export PNG or JSON" data-tip="bottom">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          <span class="btn-label">Export</span>
+        </button>
+
+        <button type="button" class="btn" id="demo-btn" aria-label="Hackathon Demo Mode" data-tooltip="Launch interactive demo" data-tip="bottom">
+          <svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>
+          <span class="btn-label">Demo</span>
+        </button>
+
+        <button type="button" class="btn" id="cmd-btn" aria-label="Command palette" data-tooltip="Command palette (Ctrl+K)" data-tip="bottom">
+          <kbd>Ctrl+K</kbd>
+        </button>
+
+        <div class="site-search-wrap">
+          <svg class="icon icon-sm site-search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input class="site-search-input" id="site-search" type="search" placeholder="Search studio..." aria-label="Site search">
+          <div class="site-search-results panel" id="site-search-results" hidden role="listbox" aria-label="Search results"></div>
+        </div>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark or light mode" aria-pressed="true" data-tooltip="Toggle theme" data-tip="bottom">
+          <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open mobile menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="settings-btn" aria-label="Settings" data-tooltip="Settings" data-tip="bottom-end">
+          <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ Mobile Navigation Drawer ============ -->
+    <nav class="mobile-drawer panel" id="mobile-drawer" hidden aria-label="Mobile navigation">
+      <div class="mobile-drawer-links">
+        <a href="#studio" class="btn btn-sm">Studio</a>
+        <a href="#anim-title" class="btn btn-sm">Animation</a>
+        <a href="#faq-section" class="btn btn-sm">FAQ</a>
+        <button type="button" class="btn btn-sm" id="mobile-projects-btn">Projects</button>
+        <button type="button" class="btn btn-sm" id="mobile-export-btn">Export Center</button>
+        <button type="button" class="btn btn-sm" id="mobile-contact-btn">Contact</button>
+      </div>
+    </nav>
+
+    <!-- ============ Hackathon Demo Mode Bar ============ -->
+    <aside class="demo-bar panel" id="demo-bar" hidden aria-label="Hackathon demonstration mode" aria-live="polite">
+      <div class="demo-bar-info">
+        <span class="chip demo-chip">DEMO · <span id="demo-step-num">1</span> / <span id="demo-step-total">6</span></span>
+        <div class="demo-bar-text">
+          <strong id="demo-title">Welcome to PixelReplay</strong>
+          <p id="demo-desc">A 16×16 pixel art studio with stroke-by-stroke time-lapse reconstruction.</p>
+        </div>
+      </div>
+      <div class="demo-bar-actions">
+        <button type="button" class="btn" id="demo-prev-btn" disabled>Prev</button>
+        <button type="button" class="btn" id="demo-next-btn">Next</button>
+        <button type="button" class="btn" id="demo-auto-btn">Auto-Play</button>
+        <button type="button" class="btn btn-primary" id="demo-exit-btn">Exit Demo</button>
+      </div>
+    </aside>
+
+    <!-- ============ Studio ============ -->
+    <main class="studio" id="studio">
+
+      <!-- Left toolbar -->
+      <div class="tool-rail panel" role="toolbar" aria-label="Drawing tools" aria-orientation="vertical">
+        <div class="rail-group">
+          <button type="button" class="rail-btn" data-tool="pencil" aria-pressed="true" aria-label="Pencil" data-tooltip="Pencil (P)" data-tip="right">
+            <svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>
+          </button>
+          <button type="button" class="rail-btn" data-tool="eraser" aria-pressed="false" aria-label="Eraser" data-tooltip="Eraser (E)" data-tip="right">
+            <svg class="icon" aria-hidden="true"><use href="#i-eraser"/></svg>
+          </button>
+          <button type="button" class="rail-btn" data-tool="bucket" aria-pressed="false" aria-label="Bucket fill" data-tooltip="Bucket fill (B)" data-tip="right">
+            <svg class="icon" aria-hidden="true"><use href="#i-bucket"/></svg>
+          </button>
+          <button type="button" class="rail-btn" data-tool="eyedropper" aria-pressed="false" aria-label="Eyedropper" data-tooltip="Eyedropper (I)" data-tip="right">
+            <svg class="icon" aria-hidden="true"><use href="#i-eyedropper"/></svg>
+          </button>
+        </div>
+
+        <span class="rail-divider" role="separator"></span>
+
+        <div class="rail-group">
+          <button type="button" class="rail-btn" data-tool="line" aria-pressed="false" aria-label="Straight line" data-tooltip="Line (L)" data-tip="right">
+            <svg class="icon" aria-hidden="true"><use href="#i-line"/></svg>
+          </button>
+          <button type="button" class="rail-btn" data-tool="rect" aria-pressed="false" aria-label="Rectangle outline" data-tooltip="Rectangle (R)" data-tip="right">
+            <svg class="icon" aria-hidden="true"><use href="#i-rect"/></svg>
+          </button>
+          <button type="button" class="rail-btn" data-tool="rect-fill" aria-pressed="false" aria-label="Filled rectangle" data-tooltip="Filled rectangle (Shift+R)" data-tip="right">
+            <svg class="icon" aria-hidden="true"><use href="#i-rect-fill"/></svg>
+          </button>
+          <button type="button" class="rail-btn" data-tool="circle" aria-pressed="false" aria-label="Circle outline" data-tooltip="Circle (C)" data-tip="right">
+            <svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg>
+          </button>
+          <button type="button" class="rail-btn" data-tool="circle-fill" aria-pressed="false" aria-label="Filled circle" data-tooltip="Filled circle (Shift+C)" data-tip="right">
+            <svg class="icon" aria-hidden="true"><use href="#i-circle-fill"/></svg>
+          </button>
+        </div>
+
+        <span class="rail-divider" role="separator"></span>
+
+        <div class="rail-group">
+          <button type="button" class="rail-btn" data-tool="pattern" aria-pressed="false" aria-label="Pattern brush" data-tooltip="Pattern (T)" data-tip="right">
+            <svg class="icon" aria-hidden="true"><use href="#i-pattern"/></svg>
+          </button>
+          <button type="button" class="rail-btn" data-tool="checker" aria-pressed="false" aria-label="Checkerboard brush" data-tooltip="Checkerboard (K)" data-tip="right">
+            <svg class="icon" aria-hidden="true"><use href="#i-checker"/></svg>
+          </button>
+          <button type="button" class="rail-btn" data-tool="dither" aria-pressed="false" aria-label="Pixel dithering" data-tooltip="Dither (D)" data-tip="right">
+            <svg class="icon" aria-hidden="true"><use href="#i-dither"/></svg>
+          </button>
+          <button type="button" class="rail-btn" data-tool="pan" aria-pressed="false" aria-label="Pan canvas" data-tooltip="Pan (H or Middle-drag)" data-tip="right">
+            <svg class="icon" aria-hidden="true"><use href="#i-pan"/></svg>
+          </button>
+        </div>
+
+        <span class="rail-divider" role="separator"></span>
+
+        <div class="rail-group">
+          <button type="button" class="rail-btn" id="symmetry-btn" aria-pressed="false" aria-label="Symmetry mode: Off" data-tooltip="Symmetry: Off (M)" data-tip="right">
+            <svg class="icon" aria-hidden="true"><use href="#i-symmetry"/></svg>
+          </button>
+          <button type="button" class="rail-btn" id="grid-toggle" aria-pressed="true" aria-label="Show pixel grid" data-tooltip="Toggle grid (G)" data-tip="right">
+            <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>
+          </button>
+        </div>
+
+        <span class="rail-divider" role="separator"></span>
+
+        <div class="rail-group">
+          <button type="button" class="rail-btn" id="clear-btn" aria-label="Clear canvas" data-tooltip="Clear canvas" data-tip="right">
+            <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Centre: canvas workspace -->
+      <section class="stage" aria-labelledby="canvas-title">
+        <h2 class="visually-hidden" id="canvas-title">Drawing canvas</h2>
+
+        <div class="stage-controls panel">
+          <div class="btn-group zoom-group" role="group" aria-label="Zoom and pan">
+            <button type="button" class="icon-btn icon-btn-sm" id="zoom-out-btn" aria-label="Zoom out" data-tooltip="Zoom out (-)" data-tip="bottom">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-zoom-out"/></svg>
+            </button>
+            <input class="scrubber zoom-slider" id="zoom-slider" type="range" min="25" max="800" step="25" value="100" aria-label="Zoom level" data-tooltip="Drag to zoom (or Ctrl+Wheel)" data-tip="bottom">
+            <span class="chip zoom-readout" id="zoom-readout" aria-live="polite">100%</span>
+            <button type="button" class="icon-btn icon-btn-sm" id="zoom-in-btn" aria-label="Zoom in" data-tooltip="Zoom in (+)" data-tip="bottom">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-zoom-in"/></svg>
+            </button>
+            <button type="button" class="btn btn-sm" id="zoom-fit-btn" aria-label="Fit to screen" data-tooltip="Fit to screen (0)" data-tip="bottom">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-fit"/></svg>
+              <span>Fit</span>
+            </button>
+          </div>
+
+          <div class="btn-group" role="group" aria-label="Symmetry mode">
+            <button type="button" class="btn btn-sm" data-symmetry="none" aria-pressed="true">Sym: Off</button>
+            <button type="button" class="btn btn-sm" data-symmetry="horizontal" aria-pressed="false">H</button>
+            <button type="button" class="btn btn-sm" data-symmetry="vertical" aria-pressed="false">V</button>
+            <button type="button" class="btn btn-sm" data-symmetry="four-way" aria-pressed="false">4-Way</button>
+          </div>
+        </div>
+
+        <div class="canvas-well" id="canvas-well" data-replaying="false">
+          <div class="stage-viewport" id="stage-viewport">
+            <div class="stage-frame editor-frame">
+              <div class="pixel-grid" id="pixel-grid" role="group" aria-label="16 by 16 pixel canvas"></div>
+            </div>
+            <div class="stage-frame replay-frame" aria-live="polite">
+              <div class="replay-banner">
+                <span class="replay-dot" aria-hidden="true"></span>
+                <span id="replay-banner-text">Time-lapse replay</span>
+              </div>
+              <div class="pixel-grid replay-grid" id="replay-grid" role="img" aria-label="16 by 16 time-lapse replay canvas"></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="stage-hint" id="stage-hint">Click or drag to paint. Right-click to erase.</p>
+      </section>
+
+      <!-- Right sidebar -->
+      <aside class="sidebar" aria-label="Palette, layers, and project information">
+
+        <section class="panel" aria-labelledby="palette-title">
+          <h2 class="panel-title" id="palette-title">Colour palette</h2>
+          <div class="palette" id="palette" role="group" aria-label="Colour palette"></div>
+          <div class="active-colour">
+            <span class="active-chip" id="active-chip" aria-hidden="true"></span>
+            <div class="active-text" aria-live="polite">
+              <span class="active-label">Active colour</span>
+              <strong id="active-name">Green</strong>
+              <span id="active-hex">#00FF66</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel layers-panel" aria-labelledby="layers-title">
+          <div class="layers-head">
+            <h2 class="panel-title" id="layers-title">Layers</h2>
+            <div class="btn-group" role="group" aria-label="Layer actions">
+              <button type="button" class="icon-btn icon-btn-sm" id="layer-add-btn" aria-label="Create layer" data-tooltip="New layer" data-tip="top">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"/></svg>
+              </button>
+              <button type="button" class="icon-btn icon-btn-sm" id="layer-up-btn" aria-label="Move layer up" data-tooltip="Move layer up" data-tip="top" disabled>
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+              </button>
+              <button type="button" class="icon-btn icon-btn-sm" id="layer-down-btn" aria-label="Move layer down" data-tooltip="Move layer down" data-tip="top" disabled>
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+              </button>
+              <button type="button" class="icon-btn icon-btn-sm" id="layer-merge-btn" aria-label="Merge layer down" data-tooltip="Merge down" data-tip="top" disabled>
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-merge"/></svg>
+              </button>
+              <button type="button" class="icon-btn icon-btn-sm" id="layer-del-btn" aria-label="Delete layer" data-tooltip="Delete layer" data-tip="top" disabled>
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-trash"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <label class="layer-opacity-row">
+            <span>Opacity</span>
+            <input class="scrubber" id="layer-opacity" type="range" min="0" max="100" value="100" aria-label="Active layer opacity">
+            <span class="time-label" id="layer-opacity-val">100%</span>
+          </label>
+
+          <div class="layers-list" id="layers-list" role="list" aria-label="Layer stack"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="stats-title">
+          <h2 class="panel-title" id="stats-title">Project statistics</h2>
+          <dl class="stat-list">
+            <div class="stat-row"><dt>Pixels painted</dt><dd id="stat-pixels">0 / 256</dd></div>
+            <div class="stat-row"><dt>Coverage</dt><dd id="stat-coverage">0%</dd></div>
+            <div class="stat-row"><dt>Black pixels</dt><dd id="stat-empty">256</dd></div>
+            <div class="stat-row"><dt>Colours used</dt><dd id="stat-colors">0</dd></div>
+            <div class="stat-row"><dt>Strokes</dt><dd id="stat-strokes">0</dd></div>
+            <div class="stat-row"><dt>History entry</dt><dd id="stat-history">1 of 1</dd></div>
+          </dl>
+          <div class="meter" aria-hidden="true"><span class="meter-fill" id="meter-fill"></span></div>
+        </section>
+
+        <section class="panel" aria-labelledby="canvas-info-title">
+          <h2 class="panel-title" id="canvas-info-title">Canvas information</h2>
+          <dl class="stat-list">
+            <div class="stat-row"><dt>Size</dt><dd data-bind="canvas-size">16 × 16</dd></div>
+            <div class="stat-row"><dt>Total pixels</dt><dd id="info-total">256</dd></div>
+            <div class="stat-row"><dt>Pixel grid</dt><dd id="info-grid">On</dd></div>
+            <div class="stat-row"><dt>Grid check</dt><dd id="info-verify">Pending</dd></div>
+            <div class="stat-row"><dt>Export format</dt><dd>PNG</dd></div>
+          </dl>
+        </section>
+
+        <section class="panel" aria-labelledby="drawing-info-title">
+          <h2 class="panel-title" id="drawing-info-title">Drawing information</h2>
+          <dl class="stat-list">
+            <div class="stat-row"><dt>Tool</dt><dd id="draw-tool">Pencil</dd></div>
+            <div class="stat-row">
+              <dt>Colour</dt>
+              <dd class="colour-readout"><span class="colour-chip" id="draw-chip" aria-hidden="true"></span><span id="draw-color">Neon green</span></dd>
+            </div>
+            <div class="stat-row"><dt>Cursor (x, y)</dt><dd id="draw-cursor">–</dd></div>
+            <div class="stat-row"><dt>Last action</dt><dd id="draw-last">No actions yet</dd></div>
+          </dl>
+        </section>
+
+        <section class="panel" aria-labelledby="assistant-title">
+          <div class="assistant-head">
+            <h2 class="panel-title" id="assistant-title">Smart Pixel Assistant</h2>
+            <span class="chip" id="assist-badge">Rule-based</span>
+          </div>
+          <dl class="stat-list">
+            <div class="stat-row"><dt>Symmetry</dt><dd id="assist-symmetry">Empty</dd></div>
+            <div class="stat-row"><dt>Isolated pixels</dt><dd id="assist-isolated">0</dd></div>
+            <div class="stat-row"><dt>Pixel density</dt><dd id="assist-density">0%</dd></div>
+            <div class="stat-row"><dt>Patterns</dt><dd id="assist-patterns">None yet</dd></div>
+            <div class="stat-row"><dt>Completeness</dt><dd id="assist-completeness">0%</dd></div>
+          </dl>
+
+          <div class="assist-block">
+            <span class="assist-label">Colour distribution</span>
+            <div class="assist-colors" id="assist-colors">No painted pixels yet</div>
+          </div>
+
+          <div class="assist-block">
+            <span class="assist-label">Suggestions &amp; improvements</span>
+            <ul class="assist-tips" id="assist-tips">
+              <li>Draw on the 16×16 grid to see live rule-based analysis.</li>
+            </ul>
+          </div>
+
+          <div class="assist-actions">
+            <button type="button" class="btn btn-sm" id="assist-clean-btn" disabled>Clean Isolated</button>
+            <button type="button" class="btn btn-sm" id="assist-mirror-btn" disabled>Mirror H</button>
+            <button type="button" class="btn btn-sm" id="assist-checker-btn">Checker Brush</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="analytics-title">
+          <h2 class="panel-title" id="analytics-title">Creative Analytics</h2>
+          <dl class="stat-list">
+            <div class="stat-row"><dt>Total projects</dt><dd id="an-projects">1</dd></div>
+            <div class="stat-row"><dt>Total strokes</dt><dd id="an-strokes">0</dd></div>
+            <div class="stat-row"><dt>Painted pixels</dt><dd id="an-pixels">0</dd></div>
+            <div class="stat-row"><dt>Editing time</dt><dd id="an-time">0:00</dd></div>
+            <div class="stat-row">
+              <dt>Most-used colour</dt>
+              <dd class="colour-readout"><span class="colour-chip" id="an-color-chip" aria-hidden="true"></span><span id="an-color">–</span></dd>
+            </div>
+            <div class="stat-row"><dt>Undo / Redo</dt><dd id="an-undo-redo">0 / 0</dd></div>
+            <div class="stat-row"><dt>Animation frames</dt><dd id="an-frames">1</dd></div>
+            <div class="stat-row"><dt>Avg frame duration</dt><dd id="an-avg-frame">125 ms</dd></div>
+            <div class="stat-row"><dt>Replay duration</dt><dd id="an-replay-dur">0:00</dd></div>
+          </dl>
+        </section>
+
+      </aside>
+    </main>
+
+    <!-- ============ Time-lapse dock ============ -->
+    <section class="dock" aria-labelledby="dock-title">
+      <div class="dock-inner panel">
+
+        <div class="dock-title">
+          <h2 class="panel-title" id="dock-title">Time-lapse</h2>
+          <span class="chip" id="dock-status">No strokes yet</span>
+        </div>
+
+        <div class="dock-controls">
+          <button type="button" class="icon-btn icon-btn-lg" id="replay-play-btn" aria-label="Play time-lapse" data-tooltip="Play time-lapse" data-tip="top" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="replay-stop-btn" aria-label="Stop time-lapse" data-tooltip="Stop &amp; return to editor" data-tip="top" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#i-stop"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="replay-restart-btn" aria-label="Restart time-lapse" data-tooltip="Restart time-lapse" data-tip="top" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#i-restart"/></svg>
+          </button>
+
+          <label class="speed-field" data-tooltip="Playback speed" data-tip="top">
+            <span class="visually-hidden">Playback speed</span>
+            <select class="select" id="replay-speed" disabled>
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-row">
+            <span class="time-label" id="replay-elapsed">0:00</span>
+            <input class="scrubber" id="replay-scrubber" type="range" min="0" max="0" value="0" disabled aria-label="Playback timeline">
+            <span class="time-label" id="replay-duration">0:00</span>
+          </div>
+          <div class="timeline-meta">
+            <p class="timeline-note" id="dock-strokes">Stroke <span id="replay-current">0</span> / <span id="replay-total">0</span></p>
+            <p class="timeline-note" id="replay-action-note">Draw on the canvas to record strokes</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ Animation Studio ============ -->
+    <section class="dock anim-dock" aria-labelledby="anim-title">
+      <div class="anim-inner panel">
+        <div class="anim-head">
+          <div class="anim-title-group">
+            <h2 class="panel-title" id="anim-title">Animation Studio</h2>
+            <span class="chip" id="anim-frame-count">1 frame</span>
+          </div>
+
+          <div class="anim-toolbar">
+            <div class="btn-group" role="group" aria-label="Frame actions">
+              <button type="button" class="btn btn-sm" id="anim-new-frame" aria-label="New frame" data-tooltip="Create new frame" data-tip="top">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"/></svg>
+                <span>New Frame</span>
+              </button>
+              <button type="button" class="btn btn-sm" id="anim-dup-frame" aria-label="Duplicate frame" data-tooltip="Duplicate current frame" data-tip="top">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
+                <span>Duplicate</span>
+              </button>
+              <button type="button" class="btn btn-sm" id="anim-del-frame" aria-label="Delete frame" data-tooltip="Delete current frame" data-tip="top" disabled>
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-trash"/></svg>
+                <span>Delete</span>
+              </button>
+              <button type="button" class="icon-btn icon-btn-sm" id="anim-move-left" aria-label="Move frame left" data-tooltip="Move frame left" data-tip="top" disabled>
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+              </button>
+              <button type="button" class="icon-btn icon-btn-sm" id="anim-move-right" aria-label="Move frame right" data-tooltip="Move frame right" data-tip="top" disabled>
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </button>
+            </div>
+
+            <div class="btn-group" role="group" aria-label="Animation playback">
+              <button type="button" class="icon-btn icon-btn-sm" id="anim-play-btn" aria-label="Play animation" data-tooltip="Play / Pause animation" data-tip="top">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-play"/></svg>
+              </button>
+              <button type="button" class="icon-btn icon-btn-sm" id="anim-stop-btn" aria-label="Stop animation" data-tooltip="Stop animation" data-tip="top" disabled>
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-stop"/></svg>
+              </button>
+              <button type="button" class="btn btn-sm" id="anim-loop-btn" aria-pressed="true" aria-label="Loop animation" data-tooltip="Toggle loop" data-tip="top">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-repeat"/></svg>
+                <span>Loop</span>
+              </button>
+              <label class="anim-field" data-tooltip="Frames per second" data-tip="top">
+                <span>FPS</span>
+                <select class="select select-sm" id="anim-fps" aria-label="Animation FPS">
+                  <option value="4">4</option>
+                  <option value="6">6</option>
+                  <option value="8" selected>8</option>
+                  <option value="10">10</option>
+                  <option value="12">12</option>
+                  <option value="16">16</option>
+                  <option value="24">24</option>
+                </select>
+              </label>
+              <label class="anim-field" data-tooltip="Selected frame duration (ms)" data-tip="top">
+                <span>ms</span>
+                <input class="input-sm" id="anim-frame-duration" type="number" min="20" max="5000" step="10" value="125" aria-label="Frame duration in milliseconds">
+              </label>
+            </div>
+
+            <div class="btn-group" role="group" aria-label="Onion skinning">
+              <button type="button" class="btn btn-sm" id="anim-onion-btn" aria-pressed="false" aria-label="Toggle onion skinning" data-tooltip="Onion skinning" data-tip="top">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-layers"/></svg>
+                <span>Onion</span>
+              </button>
+              <button type="button" class="btn btn-sm" id="anim-onion-prev" aria-pressed="true" aria-label="Previous frame preview" data-tooltip="Show previous frame overlay" data-tip="top">Prev</button>
+              <button type="button" class="btn btn-sm" id="anim-onion-next" aria-pressed="true" aria-label="Next frame preview" data-tooltip="Show next frame overlay" data-tip="top">Next</button>
+            </div>
+
+            <div class="btn-group" role="group" aria-label="Animation export">
+              <button type="button" class="btn btn-sm" id="anim-export-sheet" aria-label="Export sprite sheet PNG" data-tooltip="Export sprite sheet PNG" data-tip="top">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg>
+                <span>Sprite Sheet</span>
+              </button>
+              <button type="button" class="btn btn-sm btn-primary" id="anim-export-gif" aria-label="Export animated GIF" data-tooltip="Export animated GIF" data-tip="top">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg>
+                <span>GIF</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="anim-body">
+          <div class="anim-preview-box">
+            <canvas class="anim-preview-canvas" id="anim-preview-canvas" width="128" height="128" aria-label="Animation preview"></canvas>
+            <span class="anim-preview-label" id="anim-preview-label">Frame 1 / 1</span>
+          </div>
+          <div class="anim-timeline" id="anim-timeline" role="list" aria-label="Animation timeline"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Expandable FAQ ============ -->
+    <section class="dock faq-section" id="faq-section" aria-labelledby="faq-title">
+      <div class="panel faq-panel">
+        <h2 class="panel-title" id="faq-title">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How does the Time-Lapse Replay Engine work?</summary>
+            <p>Every drawing stroke is recorded separately from undo/redo snapshots with exact pixel coordinates and timestamps, allowing stroke-by-stroke reconstruction on a dedicated 16×16 replay grid.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Where are my pixel art projects stored?</summary>
+            <p>Projects are saved locally in your browser using IndexedDB (with automatic migration from LocalStorage) and can be exported anytime as PNG, Animated GIF, Sprite Sheet, or JSON.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I import PNG or JPG images onto the 16×16 grid?</summary>
+            <p>Yes. Click Image in the header to upload a PNG or JPG, adjust brightness and threshold, preview the 16×16 conversion, and apply it to a new editable layer.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do Animation Frames and Onion Skinning work?</summary>
+            <p>Use Animation Studio to create, duplicate, reorder, and time independent 16×16 frames. Enable Onion Skinning to view translucent previous and next frames without altering your active artwork.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Footer ============ -->
+    <footer class="app-footer">
+      <div class="footer-inner panel">
+        <div class="footer-meta">
+          <strong>PixelReplay</strong>
+          <span>·</span>
+          <span>Last updated: <time id="last-updated-date" datetime="2026-12-20">December 20, 2026</time></span>
+          <span id="utm-badge" class="chip" hidden></span>
+        </div>
+        <div class="footer-actions">
+          <button type="button" class="btn btn-sm copy-btn" id="copy-share-link-btn">Copy Share Link</button>
+          <button type="button" class="btn btn-sm" id="footer-print-btn">Print Artwork</button>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ============ Export Center dialog ============ -->
+  <dialog class="dialog dialog-wide" id="export-dialog" aria-labelledby="export-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="export-title">Export Center</h2>
+        <button type="button" class="icon-btn icon-btn-sm" data-close-dialog aria-label="Close export center">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <fieldset class="choice-group">
+        <legend class="choice-legend">Export resolution (crisp pixels, no smoothing)</legend>
+        <label class="choice">
+          <input type="radio" name="export-size" value="16">
+          <span class="choice-body"><strong>Small</strong><span>256 px</span></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="export-size" value="32" checked>
+          <span class="choice-body"><strong>Medium</strong><span>512 px</span></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="export-size" value="64">
+          <span class="choice-body"><strong>Large</strong><span>1024 px</span></span>
+        </label>
+      </fieldset>
+
+      <div class="export-options-grid">
+        <label class="switch-row">
+          <span class="switch-text"><strong>Transparent background</strong><small>Black pixels become see-through for PNG &amp; Sprite Sheet.</small></span>
+          <input class="switch" type="checkbox" id="export-transparent" checked>
+        </label>
+
+        <div class="export-select-row">
+          <label class="anim-field">
+            <span>Background</span>
+            <select class="select select-sm" id="export-bg">
+              <option value="#000000" selected>Pure Black (#000000)</option>
+              <option value="#04140A">Midnight Green (#04140A)</option>
+              <option value="#0D2B18">Deep Moss (#0D2B18)</option>
+            </select>
+          </label>
+          <label class="anim-field">
+            <span>Frame rate</span>
+            <select class="select select-sm" id="export-fps">
+              <option value="4">4 FPS</option>
+              <option value="8" selected>8 FPS</option>
+              <option value="12">12 FPS</option>
+              <option value="16">16 FPS</option>
+              <option value="24">24 FPS</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <p class="dialog-note">Output: <span id="export-dims">512 × 512 px</span></p>
+
+      <div class="export-summary-box">
+        <div class="export-summary-head">
+          <h3 class="dialog-subtitle">Project summary</h3>
+          <button type="button" class="btn btn-sm" id="export-copy-summary">Copy Summary</button>
+        </div>
+        <pre class="export-summary-text" id="export-summary"></pre>
+      </div>
+
+      <div class="export-progress-wrap" id="export-progress-wrap" hidden>
+        <div class="meter"><span class="meter-fill" id="export-progress-bar"></span></div>
+        <p class="dialog-note" id="export-progress-text">Preparing export...</p>
+      </div>
+
+      <div class="export-json-section">
+        <h3 class="dialog-subtitle">Export formats</h3>
+        <div class="export-json-actions">
+          <button type="button" class="btn btn-primary" id="export-download">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            <span>PNG</span>
+          </button>
+          <button type="button" class="btn" id="export-gif-btn">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            <span>Animated GIF</span>
+          </button>
+          <button type="button" class="btn" id="export-sheet-btn">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            <span>Sprite Sheet</span>
+          </button>
+          <button type="button" class="btn" id="export-timelapse-btn">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            <span>Time-Lapse GIF</span>
+          </button>
+          <button type="button" class="btn" id="export-project-json">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            <span>Project JSON</span>
+          </button>
+          <button type="button" class="btn" id="export-history-json">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            <span>History JSON</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn" data-close-dialog>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ Project Gallery dialog ============ -->
+  <dialog class="dialog dialog-wide" id="projects-dialog" aria-labelledby="projects-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="projects-title">Project Gallery</h2>
+        <button type="button" class="icon-btn icon-btn-sm" data-close-dialog aria-label="Close project gallery">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <div class="projects-toolbar">
+        <input class="gallery-search" id="projects-search" type="search" placeholder="Search projects..." aria-label="Search projects">
+        <select class="select select-sm" id="projects-sort" aria-label="Sort projects">
+          <option value="updated">Recently updated</option>
+          <option value="name">Name (A–Z)</option>
+          <option value="strokes">Most strokes</option>
+          <option value="pixels">Most pixels</option>
+        </select>
+        <button type="button" class="btn btn-sm" id="projects-new-btn">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-file-plus"/></svg>
+          <span>New</span>
+        </button>
+        <input type="file" id="import-json-input" accept=".json,application/json" hidden>
+        <button type="button" class="btn btn-sm" id="import-json-btn">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-upload"/></svg>
+          <span>Import JSON</span>
+        </button>
+      </div>
+
+      <div class="projects-list" id="projects-list" role="list"></div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-primary" data-close-dialog>Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ Ctrl+K Command Palette dialog ============ -->
+  <dialog class="dialog" id="cmd-dialog" aria-labelledby="cmd-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="cmd-title">Command Palette</h2>
+        <button type="button" class="icon-btn icon-btn-sm" data-close-dialog aria-label="Close command palette">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <input class="gallery-search" id="cmd-input" type="search" placeholder="Type a command or tool..." autocomplete="off" aria-label="Search commands">
+      <div class="cmd-list" id="cmd-list" role="listbox" aria-label="Available commands"></div>
+    </div>
+  </dialog>
+
+  <!-- ============ Image-to-Pixel Converter dialog ============ -->
+  <dialog class="dialog" id="converter-dialog" aria-labelledby="converter-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="converter-title">Image to 16×16 Pixel Layer</h2>
+        <button type="button" class="icon-btn icon-btn-sm" data-close-dialog aria-label="Close image converter">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <div class="converter-upload">
+        <input type="file" id="converter-file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" hidden>
+        <button type="button" class="btn" id="converter-pick-btn">
+          <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>
+          <span>Choose PNG / JPG</span>
+        </button>
+        <span class="converter-filename" id="converter-filename">No image selected</span>
+      </div>
+
+      <div class="converter-preview-row">
+        <canvas class="converter-preview" id="converter-preview" width="160" height="160" aria-label="Converted 16 by 16 pixel preview"></canvas>
+        <div class="converter-controls">
+          <label class="converter-slider">
+            <span>Brightness <strong id="converter-brightness-val">0</strong></span>
+            <input class="scrubber" id="converter-brightness" type="range" min="-100" max="100" value="0" aria-label="Brightness adjustment">
+          </label>
+          <label class="converter-slider">
+            <span>Threshold <strong id="converter-threshold-val">128</strong></span>
+            <input class="scrubber" id="converter-threshold" type="range" min="16" max="240" value="128" aria-label="Threshold adjustment">
+          </label>
+        </div>
+      </div>
+
+      <p class="dialog-note">Applies the converted 16×16 artwork onto a new editable layer without overwriting existing layers.</p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn" data-close-dialog>Cancel</button>
+        <button type="button" class="btn btn-primary" id="converter-apply-btn" disabled>Apply to New Layer</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ Templates dialog (60+ Templates) ============ -->
+  <dialog class="dialog dialog-gallery" id="templates-dialog" aria-labelledby="templates-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <div class="gallery-title-wrap">
+          <h2 class="dialog-title" id="templates-title">Template Gallery</h2>
+          <span class="chip" id="tpl-count-badge">60 templates</span>
+        </div>
+        <button type="button" class="icon-btn icon-btn-sm" data-close-dialog aria-label="Close template gallery">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <div class="projects-toolbar">
+        <input class="gallery-search" id="tpl-search" type="search" placeholder="Search 60+ templates..." aria-label="Search templates">
+        <select class="select select-sm" id="tpl-sort" aria-label="Sort templates">
+          <option value="default">Category order</option>
+          <option value="az">Name (A–Z)</option>
+          <option value="za">Name (Z–A)</option>
+          <option value="pixels">Most pixels</option>
+        </select>
+      </div>
+
+      <div class="tpl-categories" id="tpl-categories" role="tablist" aria-label="Template categories"></div>
+
+      <div class="template-grid" id="template-grid" role="list"></div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-primary" data-close-dialog>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ Template Preview Modal ============ -->
+  <dialog class="dialog" id="tpl-preview-dialog" aria-labelledby="tpl-preview-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="tpl-preview-title">Template Preview</h2>
+        <button type="button" class="icon-btn icon-btn-sm" data-close-dialog aria-label="Close template preview">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <div class="tpl-preview-body">
+        <canvas class="tpl-preview-canvas" id="tpl-preview-canvas" width="160" height="160" aria-label="16 by 16 template preview"></canvas>
+        <div class="tpl-preview-info">
+          <span class="chip" id="tpl-preview-cat">Category</span>
+          <strong id="tpl-preview-name">Template Name</strong>
+          <p class="dialog-note" id="tpl-preview-meta">16 × 16 · 0 painted pixels</p>
+          <div class="tpl-preview-tools">
+            <button type="button" class="btn btn-sm" id="tpl-fav-btn" aria-pressed="false">★ Favourite</button>
+            <button type="button" class="btn btn-sm" id="tpl-dup-btn">Duplicate as New Project</button>
+            <button type="button" class="btn btn-sm" id="tpl-reset-btn">Reset Template</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="tpl-cancel-btn" data-close-dialog>Cancel</button>
+        <button type="button" class="btn btn-primary" id="tpl-load-btn">Load Template</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ Confirm dialog ============ -->
+  <dialog class="dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="confirm-title">Confirm action</h2>
+        <button type="button" class="icon-btn icon-btn-sm" id="confirm-cancel-x" aria-label="Cancel">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <p class="dialog-note" id="confirm-message">Are you sure you want to continue?</p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="confirm-cancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="confirm-ok">Continue</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ Settings dialog ============ -->
+  <dialog class="dialog" id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="settings-title">Settings</h2>
+        <button type="button" class="icon-btn icon-btn-sm" data-close-dialog aria-label="Close settings">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <label class="switch-row">
+        <span class="switch-text"><strong>Show pixel grid</strong><small>Thin lines between pixels.</small></span>
+        <input class="switch" type="checkbox" id="set-grid">
+      </label>
+      <label class="switch-row">
+        <span class="switch-text"><strong>Tilt the canvas</strong><small>A slight 3D angle that levels out when you draw.</small></span>
+        <input class="switch" type="checkbox" id="set-tilt">
+      </label>
+      <label class="switch-row">
+        <span class="switch-text"><strong>Autosave</strong><small>Save to this browser after every change.</small></span>
+        <input class="switch" type="checkbox" id="set-autosave">
+      </label>
+
+      <h3 class="dialog-subtitle">Keyboard shortcuts</h3>
+      <dl class="shortcut-list">
+        <div><dt>Pencil, eraser</dt><dd><kbd>P</kbd> <kbd>E</kbd></dd></div>
+        <div><dt>Bucket fill, eyedropper</dt><dd><kbd>B</kbd> <kbd>I</kbd></dd></div>
+        <div><dt>Line, rectangle, circle</dt><dd><kbd>L</kbd> <kbd>R</kbd> <kbd>C</kbd></dd></div>
+        <div><dt>Pattern, checker, dither</dt><dd><kbd>T</kbd> <kbd>K</kbd> <kbd>D</kbd></dd></div>
+        <div><dt>Pan, cycle symmetry</dt><dd><kbd>H</kbd> <kbd>M</kbd></dd></div>
+        <div><dt>Zoom in/out, fit</dt><dd><kbd>+</kbd> <kbd>-</kbd> <kbd>0</kbd></dd></div>
+        <div><dt>Toggle grid</dt><dd><kbd>G</kbd></dd></div>
+        <div><dt>White, green, black</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd></div>
+        <div><dt>Play / Pause replay</dt><dd><kbd>Space</kbd></dd></div>
+        <div><dt>Undo</dt><dd><kbd>Ctrl</kbd> <kbd>Z</kbd></dd></div>
+        <div><dt>Redo</dt><dd><kbd>Ctrl</kbd> <kbd>Y</kbd> or <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Z</kbd></dd></div>
+        <div><dt>Save</dt><dd><kbd>Ctrl</kbd> <kbd>S</kbd></dd></div>
+        <div><dt>Command palette</dt><dd><kbd>Ctrl</kbd> <kbd>K</kbd></dd></div>
+      </dl>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-primary" data-close-dialog>Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ Contact / Feedback dialog ============ -->
+  <dialog class="dialog" id="contact-dialog" aria-labelledby="contact-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="contact-title">Contact &amp; Feedback</h2>
+        <button type="button" class="icon-btn icon-btn-sm" data-close-dialog aria-label="Close contact dialog">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <form class="contact-form" id="contact-form" novalidate>
+        <label class="form-field">
+          <span>Your name</span>
+          <input class="gallery-search" id="contact-name" type="text" required placeholder="Alex Rivera" autocomplete="name">
+        </label>
+
+        <label class="form-field">
+          <span>Email address</span>
+          <input class="gallery-search" id="contact-email" type="email" required placeholder="alex@example.com" autocomplete="email">
+        </label>
+
+        <label class="form-field">
+          <span>Access / Team passcode (optional)</span>
+          <div class="password-field">
+            <input class="gallery-search" id="contact-passcode" type="password" placeholder="Enter passcode">
+            <button type="button" class="icon-btn icon-btn-sm" id="contact-pass-toggle" aria-label="Show passcode" aria-pressed="false">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"/></svg>
+            </button>
+          </div>
+        </label>
+
+        <label class="form-field">
+          <span>Message</span>
+          <textarea class="form-textarea" id="contact-message" rows="3" required placeholder="Share feedback or report an issue..."></textarea>
+        </label>
+
+        <div class="form-status" id="contact-status" role="status" aria-live="polite" hidden></div>
+
+        <div class="dialog-actions">
+          <button type="button" class="btn" data-close-dialog>Cancel</button>
+          <button type="submit" class="btn btn-primary" id="contact-submit-btn">Send Message</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ============ Floating Controls & Cookie Banner ============ -->
+  <button type="button" class="icon-btn icon-btn-lg back-to-top" id="back-to-top" aria-label="Back to top" data-tooltip="Back to top" data-tip="top" hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+  </button>
+
+  <button type="button" class="btn btn-primary floating-contact" id="floating-contact-btn" aria-label="Contact support" data-tooltip="Contact &amp; Feedback" data-tip="top">
+    <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+    <span>Contact</span>
+  </button>
+
+  <aside class="cookie-banner panel" id="cookie-banner" role="region" aria-label="Cookie preferences" hidden>
+    <p>PixelReplay uses local browser storage (IndexedDB &amp; LocalStorage) to save your pixel art and preferences.</p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-sm" id="cookie-decline-btn">Decline</button>
+      <button type="button" class="btn btn-sm btn-primary" id="cookie-accept-btn">Accept</button>
+    </div>
+  </aside>
+
+  <!-- ============ Toast ============ -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
